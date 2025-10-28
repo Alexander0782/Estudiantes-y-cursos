@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Estudiante - Sistema de Cursos{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="text-center">Registrar Nuevo Estudiante</h2>
+    
+    {% with messages = get_flashed_messages(category_filter=["estudiante_error"]) %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form action="/estudiantes/crear" method="POST">
+        <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" required placeholder="Nombre del estudiante">
+        </div>
+        
+        <div class="form-group">
+            <label for="apellido">Apellido:</label>
+            <input type="text" class="form-control" id="apellido" name="apellido" required placeholder="Apellido del estudiante">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" class="form-control" id="email" name="email" required placeholder="correo@ejemplo.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="curso_id">Curso:</label>
+            <select class="form-control" id="curso_id" name="curso_id" required>
+                <option value="">Seleccionar curso...</option>
+                {% for curso in cursos %}
+                    <option value="{{ curso.id }}" {% if request.args.get('curso_id') == curso.id|string %}selected{% endif %}>
+                        {{ curso.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group d-flex justify-content-between">
+            <a href="/estudiantes" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Registrar Estudiante</button>
+        </div>
+    </form>
+    
+    {% if not cursos %}
+    <div class="alert alert-warning mt-3">
+        <p><strong>Atención:</strong> No hay cursos disponibles. <a href="/cursos/nuevo">Crear un curso primero</a>.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

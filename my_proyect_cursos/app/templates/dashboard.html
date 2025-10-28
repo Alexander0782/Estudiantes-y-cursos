@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Sistema de Cursos{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Dashboard</h1>
+    <p>Resumen del sistema de cursos</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+        <!-- Estadísticas de Cursos -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Cursos</h3>
+            </div>
+            <div class="card-body">
+                <p>Total de cursos: <strong>{{ cursos|length if cursos else 0 }}</strong></p>
+                <div class="mt-3">
+                    <a href="/cursos" class="btn btn-primary">Ver Cursos</a>
+                    <a href="/cursos/nuevo" class="btn btn-success">Nuevo Curso</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Estadísticas de Estudiantes -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Estudiantes</h3>
+            </div>
+            <div class="card-body">
+                <p>Total de estudiantes: <strong>{{ estudiantes|length if estudiantes else 0 }}</strong></p>
+                <div class="mt-3">
+                    <a href="/estudiantes" class="btn btn-primary">Ver Estudiantes</a>
+                    <a href="/estudiantes/nuevo" class="btn btn-success">Nuevo Estudiante</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cursos Recientes -->
+    {% if cursos %}
+    <div class="card">
+        <div class="card-header">
+            <h3>Cursos Recientes</h3>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Fecha Creación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for curso in cursos[:5] %}
+                    <tr>
+                        <td>{{ curso.nombre }}</td>
+                        <td>{{ curso.descripcion[:50] }}{% if curso.descripcion|length > 50 %}...{% endif %}</td>
+                        <td>{{ curso.create_at.strftime('%d/%m/%Y') if curso.create_at else 'N/A' }}</td>
+                        <td>
+                            <a href="/cursos/{{ curso.id }}" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">Ver</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Estudiantes Recientes -->
+    {% if estudiantes %}
+    <div class="card">
+        <div class="card-header">
+            <h3>Estudiantes Recientes</h3>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Curso</th>
+                        <th>Fecha Registro</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for estudiante in estudiantes[:5] %}
+                    <tr>
+                        <td>{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+                        <td>{{ estudiante.email }}</td>
+                        <td>{{ estudiante.curso.nombre if estudiante.curso else 'Sin asignar' }}</td>
+                        <td>{{ estudiante.create_at.strftime('%d/%m/%Y') if estudiante.create_at else 'N/A' }}</td>
+                        <td>
+                            <a href="/estudiantes/{{ estudiante.id }}/editar" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">Editar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

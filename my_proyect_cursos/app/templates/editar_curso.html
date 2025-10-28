@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Curso - Sistema de Cursos{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 class="text-center">Editar Curso</h2>
+    
+    {% with messages = get_flashed_messages(category_filter=["curso"]) %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form action="/cursos/{{ curso.id }}/actualizar" method="POST">
+        <div class="form-group">
+            <label for="nombre">Nombre del Curso:</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" value="{{ curso.nombre }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="descripcion">Descripción:</label>
+            <textarea class="form-control" id="descripcion" name="descripcion" rows="4" required>{{ curso.descripcion }}</textarea>
+        </div>
+        
+        <div class="form-group d-flex justify-content-between">
+            <div>
+                <a href="/cursos/{{ curso.id }}" class="btn btn-secondary">Cancelar</a>
+                <a href="/cursos" class="btn btn-secondary">Volver a Lista</a>
+            </div>
+            <button type="submit" class="btn btn-primary">Actualizar Curso</button>
+        </div>
+    </form>
+    
+    <div class="card mt-3">
+        <div class="card-header">
+            <h4>Información Adicional</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Fecha de Creación:</strong> {{ curso.create_at.strftime('%d/%m/%Y %H:%M') if curso.create_at else 'N/A' }}</p>
+            <p><strong>Última Actualización:</strong> {{ curso.update_at.strftime('%d/%m/%Y %H:%M') if curso.update_at else 'N/A' }}</p>
+            <p><strong>Estudiantes Inscritos:</strong> {{ curso.estudiantes|length if curso.estudiantes else 0 }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ curso.nombre }} - Sistema de Cursos{% endblock %}
+
+{% block content %}
+<div class="curso-detalle">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>{{ curso.nombre }}</h1>
+        <div>
+            <a href="/cursos/{{ curso.id }}/editar" class="btn btn-secondary">Editar</a>
+            <a href="/cursos/{{ curso.id }}/eliminar" class="btn btn-danger" onclick="return confirmarEliminacion('¿Estás seguro de eliminar este curso?')">Eliminar</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Información del Curso</h3>
+        </div>
+        <div class="card-body">
+            <p><strong>Descripción:</strong></p>
+            <p>{{ curso.descripcion }}</p>
+            <p><strong>Fecha de Creación:</strong> {{ curso.create_at.strftime('%d/%m/%Y %H:%M') if curso.create_at else 'N/A' }}</p>
+            <p><strong>Última Actualización:</strong> {{ curso.update_at.strftime('%d/%m/%Y %H:%M') if curso.update_at else 'N/A' }}</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3>Estudiantes Inscritos ({{ curso.estudiantes|length }})</h3>
+            <a href="/estudiantes/nuevo?curso_id={{ curso.id }}" class="btn btn-success">Agregar Estudiante</a>
+        </div>
+        <div class="card-body">
+            {% if curso.estudiantes %}
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Fecha Inscripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for estudiante in curso.estudiantes %}
+                        <tr>
+                            <td>{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+                            <td>{{ estudiante.email }}</td>
+                            <td>{{ estudiante.create_at.strftime('%d/%m/%Y') if estudiante.create_at else 'N/A' }}</td>
+                            <td>
+                                <a href="/estudiantes/{{ estudiante.id }}/editar" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">Editar</a>
+                                <a href="/estudiantes/{{ estudiante.id }}/eliminar" class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;" onclick="return confirmarEliminacion('¿Eliminar este estudiante?')">Eliminar</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-center">No hay estudiantes inscritos en este curso.</p>
+                <div class="text-center">
+                    <a href="/estudiantes/nuevo?curso_id={{ curso.id }}" class="btn btn-primary">Inscribir Primer Estudiante</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="mt-3">
+        <a href="/cursos" class="btn btn-secondary">Volver a Cursos</a>
+    </div>
+</div>
+{% endblock %}
